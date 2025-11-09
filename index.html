@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>普發現金申請流程小遊戲</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f2f9;
+    margin: 0;
+    padding: 0;
+  }
+  #game-container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+  h1, h2 {
+    text-align: center;
+    color: #7a217a;
+  }
+  .step {
+    display: none;
+  }
+  .step.active {
+    display: block;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .options button {
+    padding: 1rem;
+    font-size: 1rem;
+    border: 1px solid #7a217a;
+    border-radius: 4px;
+    background: white;
+    color: #7a217a;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .options button:hover {
+    background: #f0e6f0;
+  }
+  .result {
+    background: #f9f9f9;
+    border-left: 4px solid #7a217a;
+    padding: 1rem;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .back-button {
+    margin-top: 1.5rem;
+    display: inline-block;
+    color: #7a217a;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="game-container">
+  <h1>普發現金 1萬元申請流程小遊戲</h1>
+  <p style="text-align:center;margin-bottom:2rem;">依照您的身分與需求，看看您可以用哪種方式申領普發現金！</p>
+  <!-- Step 1: 選擇身分類別 -->
+  <div id="step1" class="step active">
+    <h2>1. 您是哪一類身分？</h2>
+    <div class="options">
+      <button data-id="adult">國內戶籍國民 / 擁有居留許可者</button>
+      <button data-id="under7">未滿7歲未成年人</button>
+      <button data-id="age7to12">7歲至未滿13歲未成年人</button>
+      <button data-id="age13plus">13歲以上未成年人</button>
+    </div>
+  </div>
+
+  <!-- Step 2: 若為成年人，是否已列入免登記直接入帳 -->
+  <div id="step2-adult" class="step">
+    <h2>2. 您是否屬於免登記「直接入帳」族群？</h2>
+    <p>若您目前固定領取勞保/國保年金、老農津貼、勞工月退休金、身心障礙生活補助或中低收入老人津貼等，政府會於114/11/12直接撥入一萬元，無須登記。</p>
+    <div class="options">
+      <button data-direct="yes">是，我屬於直接入帳</button>
+      <button data-direct="no">不是，需要自行選擇領取方式</button>
+    </div>
+    <span class="back-button" data-back="1">← 回上一步</span>
+  </div>
+
+  <!-- Step 3: 選擇領取方式（成年人且非直接入帳，或13歲以上未成年人） -->
+  <div id="step3-method" class="step">
+    <h2>3. 選擇您希望的領取方式</h2>
+    <div class="options">
+      <button data-method="register">登記入帳</button>
+      <button data-method="atm">ATM領現</button>
+      <button data-method="post">郵局臨櫃領現</button>
+      <button data-method="list">造冊發放（僅特定偏遠鄉鎮）</button>
+    </div>
+    <span class="back-button" data-back="2">← 回上一步</span>
+  </div>
+
+  <!-- Step: 未滿7歲 -->
+  <div id="step-under7" class="step">
+    <h2>未滿7歲申領方式</h2>
+    <div class="result">
+      <p>未滿7歲的兒童須由父母或監護人代領。</p>
+      <p>您可選擇：</p>
+      <ul>
+        <li>登記入帳：備妥孩子的健保卡號與父母/監護人身分證字號及金融帳戶。</li>
+        <li>ATM領現：由父母/監護人帶提款卡與孩子健保卡，自114/11/17起於貼有「全民+1政府相挺」標示的銀行或郵局ATM領取。</li>
+        <li>郵局領現：帶孩子健保卡與父母/監護人身分證件，自114/11/24起於郵局臨櫃領取；首週(11/24-11/29)採單雙號分流，65歲以上或身心障礙者免分流。</li>
+      </ul>
+      <p>注意：代領人須出示身分證件正本，並攜帶健保卡。</p>
+    </div>
+    <span class="back-button" data-back="1">← 回第一步</span>
+  </div>
+
+  <!-- Step: 7-12歲 -->
+  <div id="step-7to12" class="step">
+    <h2>7至12歲申領方式</h2>
+    <div class="result">
+      <p>7歲至未滿13歲的兒童可以自行登記或由父母/監護人代領。</p>
+      <p>您可選擇：</p>
+      <ul>
+        <li>使用自己的金融帳戶或提款卡：透過登記入帳或ATM領現。</li>
+        <li>若無帳戶/提款卡：由父母/監護人用其帳戶代領，或至郵局臨櫃領取。</li>
+      </ul>
+      <p>請備妥：兒童健保卡號、身分證統一證號（若有）或父母/監護人身分證、金融帳戶資訊。</p>
+    </div>
+    <span class="back-button" data-back="1">← 回第一步</span>
+  </div>
+
+  <!-- Step: 顯示直接入帳結果 -->
+  <div id="step-direct-result" class="step">
+    <h2>直接入帳說明</h2>
+    <div class="result">
+      <p>您屬於免登記之直接入帳族群！政府將於114/11/12起透過您原有的津貼/年金撥款帳戶直接匯入1萬元。</p>
+      <p>您可於114/11/13起透過存摺、網路銀行或行動銀行查詢入帳情形。</p>
+      <p>若您原使用海外帳戶、支票領款或近期帳戶有退匯，則不適用直接入帳，請改選其他領取方式。</p>
+    </div>
+    <span class="back-button" data-back="2">← 回上一步</span>
+  </div>
+
+  <!-- Step: 顯示登記入帳結果 -->
+  <div id="step-register" class="step">
+    <h2>登記入帳</h2>
+    <div class="result">
+      <p>線上登記自114/11/5 上午8:00至115/4/30 23:59，請至 <strong>10000.gov.tw</strong> 官方網站填寫資料，系統通過檢核後將直接入帳。</p>
+      <p>為避免塞車，114/11/5~11/9採身分證/居留證統一證號尾數分流登記：</p>
+      <ul>
+        <li>11/5：尾數 0、1</li>
+        <li>11/6：尾數 2、3</li>
+        <li>11/7：尾數 4、5</li>
+        <li>11/8：尾數 6、7</li>
+        <li>11/9：尾數 8、9</li>
+        <li>11/10 起：不限尾數</li>
+      </ul>
+      <p>備妥三項資訊：</p>
+      <ul>
+        <li>發放對象之 <strong>健保卡號</strong></li>
+        <li>本人/代領人之 <strong>身分證統一編號或居留證號</strong></li>
+        <li>本人/代領人之 <strong>金融機構帳號</strong></li>
+      </ul>
+      <p>完成登記後，款項將依日期分批在每天 18:00 後入帳，假日順延。</p>
+    </div>
+    <span class="back-button" data-back="3">← 回上一層</span>
+  </div>
+
+  <!-- Step: ATM領現結果 -->
+  <div id="step-atm" class="step">
+    <h2>ATM領現</h2>
+    <div class="result">
+      <p>ATM領現自114/11/17起至115/4/30止開放。</p>
+      <p>需本人持提款卡，於貼有「全民+1政府相挺」識別貼紙的 16 家指定銀行或郵局ATM領取，跨行提領免手續費。</p>
+      <p>操作流程：插卡→輸入密碼→輸入身分證或居留證號及健保卡號→確認後領取現金1萬元。</p>
+      <p>適用對象：</p>
+      <ul>
+        <li>13歲以上成年人</li>
+        <li>7~12歲未成年可用自己的提款卡</li>
+      </ul>
+      <p>未滿13歲者須由父母或監護人代持提款卡及健保卡代領。</p>
+    </div>
+    <span class="back-button" data-back="3">← 回上一層</span>
+  </div>
+
+  <!-- Step: 郵局領現結果 -->
+  <div id="step-post" class="step">
+    <h2>郵局臨櫃領現</h2>
+    <div class="result">
+      <p>郵局臨櫃領現自114/11/24起至115/4/30止開放。115/4月出生且符合資格的新生兒，可於115/5/22前辦理。</p>
+      <p>請攜帶具照片之<strong>健保卡</strong>；若健保卡無照片或難以辨識，需另附身分證或居留證正本。</p>
+      <p>委託他人代領者，受託人須持本人身分證明文件及委託人健保卡或其他證件。</p>
+      <p>核對身分→確認金額→簽收即完成。</p>
+      <p>分流規定（11/24~11/29）：</p>
+      <ul>
+        <li>單號（1、3、5、7、9）週一、三、五領取</li>
+        <li>雙號（0、2、4、6、8）週二、四、六領取</li>
+        <li>65歲以上及身心障礙者免分流，可至友善窗口辦理</li>
+      </ul>
+    </div>
+    <span class="back-button" data-back="3">← 回上一層</span>
+  </div>
+
+  <!-- Step: 造冊發放結果 -->
+  <div id="step-list" class="step">
+    <h2>造冊發放</h2>
+    <div class="result">
+      <p>為照顧偏遠地區民眾，屏東縣獅子鄉、花蓮縣萬榮鄉及臺東縣金峰鄉將採造冊發放。</p>
+      <p>114/10/24~10/28 每日8:00~18:00，可攜帶健保卡或身分證至當地派出所登記。可委託親友代辦。</p>
+      <p>經檢核通過後，於114/11/12~11/25（每日8:00~18:00）至原登記派出所領取現金。</p>
+      <p>逾期未領者，仍可改採登記入帳、ATM或郵局方式領取。</p>
+    </div>
+    <span class="back-button" data-back="3">← 回上一層</span>
+  </div>
+</div>
+
+<script>
+  const step1 = document.getElementById('step1');
+  const step2Adult = document.getElementById('step2-adult');
+  const step3Method = document.getElementById('step3-method');
+  const stepUnder7 = document.getElementById('step-under7');
+  const step7to12 = document.getElementById('step-7to12');
+  const stepDirect = document.getElementById('step-direct-result');
+  const stepRegister = document.getElementById('step-register');
+  const stepATM = document.getElementById('step-atm');
+  const stepPost = document.getElementById('step-post');
+  const stepList = document.getElementById('step-list');
+
+  // helper to hide all steps
+  function hideAll() {
+    document.querySelectorAll('.step').forEach(el => (el.classList.remove('active')));
+  }
+
+  // handle first step clicks
+  document.querySelectorAll('#step1 .options button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id');
+      hideAll();
+      if (id === 'adult') {
+        step2Adult.classList.add('active');
+      } else if (id === 'under7') {
+        stepUnder7.classList.add('active');
+      } else if (id === 'age7to12') {
+        step7to12.classList.add('active');
+      } else if (id === 'age13plus') {
+        // 13歲以上未成年與成人相同：先判斷是否為直接入帳族群
+        step2Adult.classList.add('active');
+      }
+    });
+  });
+
+  // handle back button
+  document.querySelectorAll('.back-button').forEach(link => {
+    link.addEventListener('click', () => {
+      const backTo = link.getAttribute('data-back');
+      hideAll();
+      switch(backTo) {
+        case '1': step1.classList.add('active'); break;
+        case '2': step2Adult.classList.add('active'); break;
+        case '3': step3Method.classList.add('active'); break;
+        default: step1.classList.add('active'); break;
+      }
+    });
+  });
+
+  // handle adult direct question
+  document.querySelectorAll('#step2-adult .options button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isDirect = btn.getAttribute('data-direct');
+      hideAll();
+      if (isDirect === 'yes') {
+        stepDirect.classList.add('active');
+      } else {
+        step3Method.classList.add('active');
+      }
+    });
+  });
+
+  // handle method choices
+  document.querySelectorAll('#step3-method .options button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const method = btn.getAttribute('data-method');
+      hideAll();
+      if (method === 'register') {
+        stepRegister.classList.add('active');
+      } else if (method === 'atm') {
+        stepATM.classList.add('active');
+      } else if (method === 'post') {
+        stepPost.classList.add('active');
+      } else if (method === 'list') {
+        stepList.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
